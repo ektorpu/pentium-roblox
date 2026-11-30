@@ -3,7 +3,7 @@
 const module = {}
 
 const regfile_conf = require("@self/regfile_conf")
-const types = require("@self/types")
+const types = require("@self/reg_types")
 const state_manager = require("./state_manager")
 
 const regfile = buffer.create(regfile_conf.regfile_size)
@@ -33,6 +33,16 @@ function module.read(register: types.Register): number?
     end
 
     return buffer.readbits(regfile, config.offset, config.width)
+end
+
+function module.dump()
+    const registers: {[types.Register]: number} = {}
+    
+    for name, config in pairs(register_configs) do
+        registers[name] = buffer.readbits(regfile, config.offset, config.width)
+    end
+
+    return registers
 end
 
 function module.reset()

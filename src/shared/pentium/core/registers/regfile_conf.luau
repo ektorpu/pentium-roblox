@@ -1,6 +1,6 @@
 --!strict
 --!native
-const types = require("./types")
+const types = require("./reg_types")
 
 const UINT8_WIDTH = 8
 const UINT16_WIDTH = 16
