@@ -4,7 +4,7 @@ const module = {}
 
 const iter_count = 1e6
 
-function module.run(callback: (...any) -> ())
+function module.run(callback: (...any) -> ()): number
     const start_time = os.clock()
 
     for i = 1, iter_count do

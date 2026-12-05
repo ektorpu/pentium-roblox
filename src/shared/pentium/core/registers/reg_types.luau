@@ -8,7 +8,7 @@ export type RegisterConfig = {
     read can_read: (() -> boolean)?
 }
 
-export type Accumulator = 
+export type GeneralRegister = 
     "EAX" | "AX" | "AL" | "AH" |
     "EBX" | "BX" | "BL" | "BH" |
     "ECX" | "CX" | "CL" | "CH" |
@@ -16,6 +16,8 @@ export type Accumulator =
 
 export type Segment = "SS" | "DS" | "CS" | "FS" | "GS" | "ES"
     
-export type Register = Segment | Accumulator
+export type Register = Segment | GeneralRegister
+
+export type RegisterDump = {[Register]: number}
 
 return nil
