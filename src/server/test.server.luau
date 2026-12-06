@@ -1,5 +1,7 @@
 --!strict
 const pentium = require("@game/ReplicatedStorage/pentium")
+const memory = require("@game/ReplicatedStorage/pentium/core/memory")
+const segmentation = require("@game/ReplicatedStorage/pentium/core/memory/segmentation")
 
 pentium.reset({
     memory = {
@@ -8,10 +10,7 @@ pentium.reset({
     }
 })
 
-const segmentation = require(
-    "@game/ReplicatedStorage/pentium/core/memory/segmentation"
-)
+const ds_cache = segmentation.get_seg_cache("DS")
+ds_cache.writable = true
 
-print(segmentation.validate_real(0xFFFF, "SS", 1))
-print(segmentation.validate_real(0xFFFF, "SS", 2))
-print(segmentation.validate_real(0xFFFF, "DS", 2))
+memory.write_u8(0, "DS", 123)

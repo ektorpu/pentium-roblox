@@ -12,8 +12,8 @@ const execution_context = require("./execution_context")
 const state = execution_context.state
 
 local memory: buffer
-local memsize: number = 0
-local a20_enabled = false
+local memsize: number
+local a20_enabled: boolean
 
 const UINT8_S = 1
 const UINT16_S = 2
@@ -119,14 +119,14 @@ const _phys_accessors: mem_types.MemoryAccessor = {
 
 function module.read_u8(address: number, segment: reg_types.Segment): number?
     if (not state.protected) then
-        const fault_code = segmentation.validate_real(address, segment, UINT8_S)
+        const fault_code = segmentation.validate_access(address, segment, UINT8_S, true, false, false)
 
         if (fault_code) then
             fault.throw(fault_code)
             return nil
         end
 
-        return read_u8_phys(segmentation.resolve_segmented_real(address, segment))
+        return read_u8_phys(segmentation.translate_segmented(address, segment))
     end
     
     --// TODO v86 access, normal access
@@ -136,14 +136,14 @@ end
 
 function module.write_u8(address: number, segment: reg_types.Segment, value: number): boolean
     if (not state.protected) then
-        const fault_code = segmentation.validate_real(address, segment, UINT8_S)
+        const fault_code = segmentation.validate_access(address, segment, UINT8_S, false, true, false)
 
         if (fault_code) then
             fault.throw(fault_code)
             return false
         end
 
-        write_u8_phys(segmentation.resolve_segmented_real(address, segment), value)
+        write_u8_phys(segmentation.translate_segmented(address, segment), value)
         return true
     end
     
@@ -159,9 +159,10 @@ end
 function module.reset(reset_conf: mem_types.ResetConf): ()
     memory = buffer.create(reset_conf.memory_size + UINT32_S) --// + 4 for scratch zone
     memsize = reset_conf.memory_size
-    a20_enabled = false
+    a20_enabled = true
 
     paging.reset()
+    segmentation.reset()
     
     if (reset_conf.randomize_mem) then
         for i = 0, reset_conf.memory_size - 1 do
