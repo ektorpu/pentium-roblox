@@ -1,8 +1,7 @@
-# Project place file
 /pentium-roblox.rbxlx
 
-# Roblox Studio lock files
 /*.rbxlx.lock
 /*.rbxl.lock
 
 sourcemap.json
+test*.luau
