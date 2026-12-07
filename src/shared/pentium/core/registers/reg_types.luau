@@ -15,8 +15,10 @@ export type GeneralRegister =
     "EDX" | "DX" | "DL" | "DH"
 
 export type Segment = "SS" | "DS" | "CS" | "FS" | "GS" | "ES"
-    
-export type Register = Segment | GeneralRegister
+
+export type ControlRegister = "CR3"
+
+export type Register = Segment | GeneralRegister | ControlRegister
 
 export type RegisterDump = {[Register]: number}
 

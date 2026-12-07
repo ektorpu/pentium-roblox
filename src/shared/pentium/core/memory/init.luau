@@ -108,13 +108,13 @@ const function write_u32_phys(address: number, value: number): boolean
 end
 
 --// For page table walking
-const _phys_accessors: mem_types.MemoryAccessor = {
+const phys_accessors: mem_types.PhysAccessor = {
     read_u8 = read_u8_phys,
     read_u16 = read_u16_phys,
     read_u32 = read_u32_phys,
     write_u8 = write_u8_phys,
     write_u16 = write_u16_phys,
-    write_u32 = write_u32_phys
+    write_u32 = write_u32_phys,
 }
 
 function module.read_u8(address: number, segment: reg_types.Segment): number?
@@ -161,7 +161,7 @@ function module.reset(reset_conf: mem_types.ResetConf): ()
     memsize = reset_conf.memory_size
     a20_enabled = true
 
-    paging.reset()
+    paging.reset(phys_accessors)
     segmentation.reset()
     
     if (reset_conf.randomize_mem) then

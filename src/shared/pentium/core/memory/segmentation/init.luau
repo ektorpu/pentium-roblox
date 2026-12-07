@@ -49,6 +49,10 @@ function module.validate_access(address: number, segment: reg_types.Segment, acc
     return nil
 end
 
+function module.read_segment(address: number): segment_types.SegmentCache
+    
+end
+
 function module.reset(): ()
     for _, segment in segmentation_const.segments do
         system_segment_cache[segment] = table.clone(segmentation_const.default_segment_cache)

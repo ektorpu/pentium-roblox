@@ -4,7 +4,6 @@ const reg_types = require("../../registers/reg_types")
 
 export type SegmentCache = {
     executable: boolean,
-    
     base: number,
     dpl: number,
     limit: number,

@@ -126,6 +126,11 @@ const registers: {[types.Register]: types.RegisterConfig} = {
     GS = {
         width = UINT16_W,
         offset = resb(UINT16_W)
+    },
+
+    CR3 = {
+        width = UINT32_W,
+        offset = resb(UINT32_W)
     }
 }
 

@@ -3,8 +3,8 @@
 export type FaultType = "SS" | "GP"
 
 export type Fault = {
-    vector: FaultType,
-    code: number?
+    read vector: FaultType,
+    read code: number?
 }
 
 return nil

@@ -7,10 +7,10 @@ export type ResetConf = {
     randomize_mem: boolean
 }
 
-type Reader = (address: number, segment: reg_types.Segment?) -> number?
-type Writer = (address: number, value: number, segment: reg_types.Segment) -> boolean
+type Reader = (address: number) -> number
+type Writer = (address: number, value: number) -> boolean
 
-export type MemoryAccessor = {
+export type PhysAccessor = {
     read read_u8: Reader,
     read read_u16: Reader,
     read read_u32: Reader,
